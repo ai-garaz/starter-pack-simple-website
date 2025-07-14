@@ -2,7 +2,7 @@
 
 This document traces the current phase and executes the corresponding workflow.
 
-**Current phase:** none
+**Current phase:** 9. Development setup
 
 > Here is the name/header of the current phase (next phase or currently in progress).
 > If "none" is used, nothing was executed yet.
