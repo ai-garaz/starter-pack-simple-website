@@ -1,2 +1,2 @@
-.ignored/by-cursor-ai/**/*
-.ignored/by-git-and-cursor-ai/**/*
+# dependencies
+node_modules/
