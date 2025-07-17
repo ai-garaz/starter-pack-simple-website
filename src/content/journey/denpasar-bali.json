@@ -1,0 +1,12 @@
+{
+  "location": { "uni": "Denpasar" },
+  "country": { "sk": "Indonézia (Bali)", "en": "Indonesia (Bali)" },
+  "date_from": "2025-12-09T00:00:00Z",
+  "date_to": "2026-01-26T12:00:00Z",
+  "description": {
+    "en": "Exploring Balinese culture, temples, and tropical paradise",
+    "sk": "Objavovanie balijskej kultúry, chrámov a tropického raja"
+  },
+  "timeZone": "Asia/Makassar",
+  "status": "planned"
+}

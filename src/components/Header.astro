@@ -1,18 +1,149 @@
 ---
-// Header component - empty for now
+// Header component with main navigation and language switcher
+
+// Accept currentLanguage as a prop
+interface Props {
+	currentLanguage: 'en' | 'sk';
+}
+const { currentLanguage } = Astro.props;
+
+// Get current path for active navigation detection
+const currentPath = Astro.url.pathname.split(/#|\?/)[0];
+
+// Localized navigation items
+const navItemsMap = {
+	en: [
+		{ href: '/', label: 'Home' },
+		{ href: '/about', label: 'About us' },
+		{ href: '/journey', label: 'Our journey' },
+		{ href: '/tips', label: 'Travel Tips' },
+		{ href: '/contact', label: 'Contact' }
+	],
+	sk: [
+		{ href: '/sk', label: 'Domov' },
+		{ href: '/sk/o-nas', label: 'O nás' },
+		{ href: '/sk/nasa-cesta', label: 'Naša cesta' },
+		{ href: '/sk/tipy', label: 'Cestovné tipy' },
+		{ href: '/sk/kontakt', label: 'Kontakt' }
+	]
+};
+const navItems = navItemsMap[currentLanguage];
+
+// Helper function to determine if a link is active
+function isActive(linkPath: string): boolean {
+	return currentPath === linkPath;	
+}
 ---
 
-<header class="bg-white shadow-sm">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<header class="bg-gray-50 border-b border-gray-200">
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 		<div class="flex justify-between items-center py-4">
+			<!-- Logo/Title -->
 			<div class="flex items-center">
-				<h1 class="text-xl font-bold text-gray-900">Your Website</h1>
+				<a href={currentLanguage === 'sk' ? '/sk' : '/'} class="text-xl font-bold text-gray-900"
+				style="font-size: 1.85rem;
+				letter-spacing: -0.05em;
+				position: relative;
+				top: -0.1em;">{currentLanguage === 'sk' ? 'Seydovci v Ázii' : 'Seyds in Asia'}</a>
 			</div>
+
+			<!-- Desktop Navigation -->
 			<nav class="hidden md:flex space-x-8">
-				<a href="/" class="text-gray-500 hover:text-gray-900">Home</a>
-				<a href="/about" class="text-gray-500 hover:text-gray-900">About</a>
-				<a href="/contact" class="text-gray-500 hover:text-gray-900">Contact</a>
+				{navItems.map((item) => (
+					<a 
+						href={item.href} 
+						class={isActive(item.href) 
+							? "nav-link-active font-medium" 
+							: "text-cyan-600 hover:text-cyan-800 font-medium"
+						}
+					>
+						{item.label}
+					</a>
+				))}
 			</nav>
+
+			<!-- Language Switcher & Mobile Menu -->
+			<div class="flex items-center">
+				<!-- Language Switcher -->
+				<div class="relative">
+					<select class="text-sm border border-gray-300 rounded-md px-2 py-1 bg-white" id="language-switcher">
+						<option value="en" selected={currentLanguage === 'en'}>EN</option>
+						<option value="sk" selected={currentLanguage === 'sk'}>SK</option>
+					</select>
+				</div>
+
+				<!-- Mobile Menu Button -->
+				<button class="md:hidden text-gray-600 ml-4" id="mobile-menu-button">
+					<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+					</svg>
+				</button>
+			</div>
+		</div>
+
+		<!-- Mobile Navigation -->
+		<div class="md:hidden hidden" id="mobile-menu">
+			<div class="px-2 pt-2 pb-3 space-y-1 border-t border-gray-200">
+				{navItems.map((item) => (
+					<a 
+						href={item.href} 
+						class={isActive(item.href) 
+							? "block px-3 py-2 nav-link-active font-medium" 
+							: "block px-3 py-2 text-gray-600 hover:text-gray-900 font-medium"
+						}
+					>
+						{item.label}
+					</a>
+				))}
+			</div>
 		</div>
 	</div>
-</header> 
+</header>
+
+<script>
+	document.addEventListener('DOMContentLoaded', function() {
+		const mobileMenuButton = document.getElementById('mobile-menu-button');
+		const mobileMenu = document.getElementById('mobile-menu');
+		const languageSwitcher = document.getElementById('language-switcher');
+		const currentPath = window.location.pathname;
+
+		if (mobileMenuButton && mobileMenu) {
+			mobileMenuButton.addEventListener('click', function() {
+				mobileMenu.classList.toggle('hidden');
+			});
+		}
+
+		if (languageSwitcher) {
+			languageSwitcher.addEventListener('change', function(e) {
+				const target = e.target;
+				if (!target) return;
+				const selectedLang = (target instanceof HTMLSelectElement) ? target.value : null;
+				if (!selectedLang) return;
+				let newPath = currentPath;
+
+				if (selectedLang === 'sk') {
+					if (!currentPath.startsWith('/sk')) {
+						// Try to map EN path to SK equivalent
+						if (currentPath === '/') newPath = '/sk';
+						else if (currentPath === '/about') newPath = '/sk/o-nas';
+						else if (currentPath === '/journey') newPath = '/sk/nasa-cesta';
+						else if (currentPath === '/tips') newPath = '/sk/tipy';
+						else if (currentPath === '/contact') newPath = '/sk/kontakt';
+						else newPath = '/sk'; // fallback
+					}
+				} else {
+					if (currentPath.startsWith('/sk')) {
+						// Try to map SK path to EN equivalent
+						if (currentPath === '/sk' || currentPath === '/sk/') newPath = '/';
+						else if (currentPath === '/sk/o-nas') newPath = '/about';
+						else if (currentPath === '/sk/nasa-cesta') newPath = '/journey';
+						else if (currentPath === '/sk/tipy') newPath = '/tips';
+						else if (currentPath === '/sk/kontakt') newPath = '/contact';
+						else newPath = '/'; // fallback
+					}
+				}
+				window.location.pathname = newPath;
+			});
+		}
+	});
+</script> 

@@ -1,0 +1,89 @@
+---
+import type { MultilangString } from '../content/config';
+import { multilang } from '../lib/multilang';
+import { formatDateRange } from '../lib/dates';
+
+export interface Props {
+	currentLanguage: 'en' | 'sk';
+	location: MultilangString;
+	country: MultilangString;
+	dateFrom: Date;
+	dateTo: Date;
+	description?: MultilangString;
+	status: 'completed' | 'current' | 'planned' | 'to-be-decided';
+}
+
+const { currentLanguage, location, country, dateFrom, dateTo, description, status } = Astro.props;
+
+
+// Helper function to get status icon
+function getStatusIcon(status: Props['status']) {
+	switch (status) {
+		case 'completed':
+			return `<svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+				<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+			</svg>`;
+		case 'current':
+			return `<svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+				<path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+			</svg>`;
+		case 'to-be-decided':
+			return `<svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd"></path>
+            </svg>`;
+		default:
+			return `<svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+				<path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"></path>
+			</svg>`;
+	}
+}
+
+// Helper function to get status color
+function getStatusColor(status: Props['status']) {
+	switch (status) {
+		case 'completed': return 'bg-green-500';
+		case 'current': return 'bg-yellow-400';
+		default: return 'bg-gray-400';
+	}
+}
+
+// Helper function to get status badge
+function getStatusBadge(status: Props['status'], currentLanguage: 'en' | 'sk') {
+	switch (status) {
+		case 'completed': 
+			return { class: 'bg-green-100 text-green-700', text: multilang({ en: 'Completed', sk: 'Zdolané' }, currentLanguage) };
+		case 'current': 
+			return { class: 'bg-orange-100 text-orange-700', text: multilang({ en: 'Current', sk: 'Aktuálne' }, currentLanguage) };
+		case 'to-be-decided':
+			return { class: 'bg-gray-100 text-gray-700', text: multilang({ en: 'To Be Decided', sk: 'Ešte nerozhodnuté' }, currentLanguage) };
+		default: 
+			return { class: 'bg-gray-100 text-gray-700', text: multilang({ en: 'Planned', sk: 'Plánované' }, currentLanguage) };
+	}
+}
+
+const badge = getStatusBadge(status, currentLanguage);
+---
+
+<div class="relative flex items-start">
+	<div class={`flex-shrink-0 w-12 h-12 ${getStatusColor(status)} rounded-full flex items-center justify-center z-10`}>
+		<Fragment set:html={getStatusIcon(status)} />
+	</div>
+	<div class="ml-6 flex-1">
+		<div class="bg-white border border-gray-200 rounded-lg p-6">
+			<div class="flex items-center justify-between mb-2">
+				<h3 class="text-lg font-semibold text-gray-900">{multilang(location, currentLanguage)}, {multilang(country, currentLanguage)}</h3>
+				<span class="text-sm text-gray-500">{formatDateRange(dateFrom, dateTo, currentLanguage)}</span>
+			</div>
+			{description && (
+				<p class="text-gray-700 mb-3">
+					{multilang(description, currentLanguage)}
+				</p>
+			)}
+			<div class="flex items-center">
+				<span class={`px-2 py-1 ${badge.class} text-xs rounded-full`}>
+					{badge.text}
+				</span>
+			</div>
+		</div>
+	</div>
+</div> 

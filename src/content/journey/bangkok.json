@@ -1,0 +1,12 @@
+{
+  "location": { "uni": "Bangkok" },
+  "country": { "sk": "Thajsko", "en": "Thailand" },
+  "date_from": "2025-12-05T02:50:00Z",
+  "date_to": "2025-12-09T00:00:00Z",
+  "description": {
+    "en": "Exploring Thai culture and preparing for long-term stay in Bali",
+    "sk": "Objavovanie thajskej kultúry a príprava na dlhodobý pobyt na Bali"
+  },
+  "timeZone": "Asia/Bangkok",
+  "status": "planned"
+}

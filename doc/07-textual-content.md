@@ -13,7 +13,7 @@
 ### Content Consistency Standards
 
 - **Key messaging:** Cultural discovery through curious exploration, authentic sharing of real experiences (both challenges and highlights), learning opportunities for family growth
-- **Terminology:** Family references as "We" or "Seyds" (English), "Seydovci" (Slovak); individual names: Johnny Seyd (45), Simona Seyd (40), Leo Seyd (19), Matyas Seyd (13), Arthur Seyd (7), Simeon Seyd (3)
+- **Terminology:** Family references as "We" or "Seyds" (English), "Seydovci" (Slovak); individual names: Johnny Seyd (45), Simona Seyd (39), Leo Seyd (19), Matyas Seyd (13), Arthur Seyd (7), Simeon Seyd (3)
 - **Voice characteristics:** Respectful cultural references, educational problem-solving language, authentic family perspective
 - **Content formatting:** No specific technical requirements—natural, conversational structure
 

@@ -1,0 +1,12 @@
+{
+  "location": { "uni": "???" },
+  "country": { "sk": "India a ďalšie destinácie", "en": "India & Others" },
+  "date_from": "2026-04-28T12:00:00Z",
+  "date_to": "2026-06-01T23:59:59Z",
+  "description": {
+    "en": "Final destinations to be decided based on our experiences and family preferences",
+    "sk": "Posledné destinácie sa rozhodnú na základe našich skúseností a rodinných preferencií"
+  },
+  "timeZone": "Asia/Kolkata",
+  "status": "to-be-decided"
+}

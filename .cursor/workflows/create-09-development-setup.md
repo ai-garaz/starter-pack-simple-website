@@ -133,7 +133,7 @@ You are an expert in web development and technical architecture, and your goal i
 
 - Print the success message: "✅ Development setup completed successfully"
   and recommend the user to commit this state of the project with the command:
-  `git add . && git commit -m "✅ Development setup completed successfully"`
+  `git add . && git commit -m "+ Development setup completed successfully"`
   (and ask user if he wants your help with this command - to run it for him)
 
 - Finish this phase/workflow.

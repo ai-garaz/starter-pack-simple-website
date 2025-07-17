@@ -1,0 +1,12 @@
+{
+  "location": { "uni": "Abu Dhabi" },
+  "country": { "sk": "Spojené arabské emiráty", "en": "United Arab Emirates" },
+  "date_from": "2025-12-01T10:40:00Z",
+  "date_to": "2025-12-02T12:00:00Z",
+  "description": {
+    "en": "First stop - experiencing UAE culture during national holiday",
+    "sk": "Prvá zastávka - zažívanie kultúry SAE počas národného sviatku"
+  },
+  "timeZone": "Asia/Dubai",
+  "status": "planned"
+}

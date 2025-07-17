@@ -1,11 +1,68 @@
 ---
-// Footer component - empty for now
+// Footer component with newsletter signup and footer navigation
+import Newsletter from './Newsletter.tsx';
+
+// Get current path for active navigation detection
+const currentPath = Astro.url.pathname;
+
+// Helper function to determine if a link is active
+function isActive(linkPath: string): boolean {
+	if (linkPath === '/' && currentPath === '/') {
+		return true;
+	}
+	if (linkPath !== '/' && currentPath.startsWith(linkPath)) {
+		return true;
+	}
+	return false;
+}
 ---
 
-<footer class="bg-gray-800 text-white">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-		<div class="text-center">
-			<p class="text-gray-400">&copy; {new Date().getFullYear()} Your Website. All rights reserved.</p>
+<footer class="relative">
+	<!-- Newsletter Signup Section -->
+	<Newsletter client:load />
+
+	<!-- Footer Links -->
+	<div class="bg-gray-50 border-t border-gray-200 relative z-[20]">
+		<div class="text-center max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-2 md:py-4">
+			<!-- Footer Navigation -->
+			<nav class="mt-2 md:mt-3 mb-2 md:mb-5">
+				<div class="flex justify-center space-x-4 md:space-x-10">
+					<button 
+                        id="newsletter-button"
+						onclick="window.toggleNewsletter && window.toggleNewsletter()"
+						class="text-cyan-600 hover:text-cyan-800 text-sm cursor-pointer border-none bg-transparent"
+					>
+						Email newsletter
+					</button>
+					<a 
+						href="/privacy" 
+						id="privacy-policy" 
+						class={isActive('/privacy') 
+							? "nav-link-active text-sm" 
+							: "text-cyan-600 hover:text-cyan-800 text-sm"
+						}
+					>
+						Privacy Policy
+					</a>
+					<a 
+						href="/content-usage" 
+						id="content-usage" 
+						class={isActive('/content-usage') 
+							? "nav-link-active text-sm" 
+							: "text-cyan-600 hover:text-cyan-800 text-sm"
+						}
+					>
+						Content Usage Policy
+					</a>
+				</div>
+			</nav>
+
+			<!-- Copyright -->
+			<p class="text-gray-500 text-xs md:text-sm mt-0 mb-2">
+				&copy; {new Date().getFullYear()} Seyd - All content is private family content.
+                <br />
+                No usage is permitted without consent from the site owner.
+			</p>
 		</div>
 	</div>
 </footer> 

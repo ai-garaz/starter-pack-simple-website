@@ -13,3 +13,4 @@
 ## ✅ Done
 
 - [**[task-001](/doc/tasks/task-001.md)**] Development setup with Astro 4.x and Tailwind CSS _(2025-07-14 15:37)_
+- [**[task-002](/doc/tasks/task-002.md)**] First draft implementation of Seydovci v Azii travel blog _(2025-07-14 17:47)_

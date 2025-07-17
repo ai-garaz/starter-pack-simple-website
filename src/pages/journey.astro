@@ -1,0 +1,181 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import JourneyLocation from '../components/JourneyLocation.astro';
+import { getCollection } from 'astro:content';
+import { getCurrentLanguage } from '../lib/getLanguage';
+import { multilang } from '../lib/multilang';
+
+const currentLanguage = getCurrentLanguage(Astro.url.pathname);
+
+// Get all journey entries (no language filter needed since we handle multilang in each file)
+const journeyEntries = await getCollection('journey');
+
+// Sort entries by date_from
+journeyEntries.sort((a, b) => a.data.date_from.getTime() - b.data.date_from.getTime());
+
+// Calculate dynamic status based on current date and prepare localized data
+const now = new Date();
+
+const journeyWithStatus = journeyEntries.map(entry => {
+	let calculatedStatus: 'completed' | 'current' | 'planned' | 'to-be-decided' = entry.data.status;
+	
+	if (entry.data.status !== 'to-be-decided') {
+		if (now >= entry.data.date_from && now <= entry.data.date_to) {
+			calculatedStatus = 'current';
+		} else if (now > entry.data.date_to) {
+			calculatedStatus = 'completed';
+		}
+	}
+	
+	// Extract localized content
+	const location = multilang(entry.data.location, currentLanguage);
+	const country = multilang(entry.data.country, currentLanguage);
+	const description = multilang(entry.data.description, currentLanguage);
+	
+	return {
+		...entry,
+		calculatedStatus,
+		localizedLocation: location,
+		localizedCountry: country,
+		localizedDescription: description
+	};
+});
+
+
+// month count until current date
+let monthCountUntilCurrent = Math.floor((now.getTime() - journeyWithStatus[0]?.data.date_from.getTime()) / (1000 * 60 * 60 * 24 * 30));
+if (monthCountUntilCurrent < 0) {
+	monthCountUntilCurrent = 0;
+}
+
+// week count until current date
+let weekCountUntilCurrent = Math.floor((now.getTime() - journeyWithStatus[0]?.data.date_from.getTime()) / (1000 * 60 * 60 * 24 * 7));
+if (weekCountUntilCurrent < 0) {
+	weekCountUntilCurrent = 0;
+}
+
+// days count until current date
+let daysCountUntilCurrent = Math.floor((now.getTime() - journeyWithStatus[0]?.data.date_from.getTime()) / (1000 * 60 * 60 * 24));
+if (daysCountUntilCurrent < 0) {
+	daysCountUntilCurrent = 0;
+}
+
+// count unique contries until current date without Slovakia
+const uniqueCountriesUntilCurrent = new Set(journeyWithStatus.filter(j => 
+	(j.calculatedStatus === 'completed' || j.calculatedStatus === 'current') && 
+	j.data.country.en !== 'Slovakia'
+).map(j => multilang(j.data.country, currentLanguage))).size;
+
+// count unique cities until current date without Bratislava
+const uniqueCitiesUntilCurrent = new Set(journeyWithStatus.filter(j => 
+	(j.calculatedStatus === 'completed' || j.calculatedStatus === 'current') && 
+	j.data.location.uni !== 'Bratislava'
+).map(j => multilang(j.data.location, currentLanguage))).size;
+
+
+---
+
+<MainLayout title={multilang({ en: 'Our Journey - Seyds in Asia', sk: 'Naša cesta - Seydovci v Ázii' }, currentLanguage)} description={multilang({ en: 'Follow our route through Asia with timeline and progress', sk: 'Sledujte našu cestu cez Aziu s časovou osou a postupom' }, currentLanguage)} currentLanguage={currentLanguage}>
+
+	
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+		<!-- Route Overview -->
+		<section class="mb-8">
+			<h1 class="text-3xl font-bold text-gray-900 mb-6 text-center">{multilang({ en: 'Our Journey', sk: 'Naša cesta' }, currentLanguage)}</h1>
+			
+			<div class="prose prose-lg max-w-none text-center mb-8">
+				<p class="text-lg text-gray-700 leading-relaxed">
+					{multilang({ 
+						en: `Follow our  adventure through Asia, starting December 1, 2025. Our route takes us from Europe through the Middle East and across multiple Asian countries. And then we'll see...`, 
+						sk: `Sledujte našu cestu cez Aziu, od 1. decembra 2025. Naša cesta vede z Európy cez Stredný východ a cez viacero Ázijských krajín. A potom uvidíme...`
+					}, currentLanguage)}
+				</p>
+			</div>
+		</section>
+
+		<img src="/images/globe.jpg" alt="Journey Map" class="w-full h-auto md:w-2/3 mx-auto">
+
+		<section class="text-center">
+			<p class="text-lg text-gray-700 leading-relaxed">
+				{multilang({ 
+					en: `We'll be exploring vibrant cities, experiencing diverse cultures, and creating unforgettable memories along the way. Every stop on our journey has been carefully chosen to give us a rich understanding of this fascinating part of the world.`, 
+					sk: `Budeme prehliadať vibrátne mestá, zážitky s rôznymi kultúrami a vytvárať nezabudnateľné vzpomienky na ceste. Každá zastávka na našej ceste bola voliteľne vybraná, aby nám poskytla bohaté porozumenie tejto fascinujúcej časti sveta.`
+				}, currentLanguage)}
+			</p>
+		</section>
+
+		<!-- Journey Stats -->
+		<section class="my-12">
+			<div class="bg-white border border-gray-200 rounded-lg p-6">
+				<h3 class="text-lg font-semibold text-gray-900 mb-4 text-center">{multilang({ en: 'Our Journey in Numbers', sk: 'Naša cesta v číslach' }, currentLanguage)}</h3>
+				<div class="grid grid-cols-3 md:grid-cols-6 gap-6 text-center">
+					<div>
+						<div class="text-3xl font-bold text-gray-900">{daysCountUntilCurrent}</div>
+						<div class="text-sm text-gray-600">{multilang({ en: 'Days', sk: 'Dni' }, currentLanguage)}</div>
+					</div>
+					<div>
+						<div class="text-3xl font-bold text-gray-900">{weekCountUntilCurrent}</div>
+						<div class="text-sm text-gray-600">{multilang({ en: 'Weeks', sk: 'Týždne' }, currentLanguage)}</div>
+					</div>
+					<div>
+						<div class="text-3xl font-bold text-gray-900">{monthCountUntilCurrent}</div>
+						<div class="text-sm text-gray-600">{multilang({ en: 'Months', sk: 'Mesiace' }, currentLanguage)}</div>
+					</div>
+					<div>
+						<div class="text-3xl font-bold text-gray-900">{uniqueCitiesUntilCurrent}</div>
+						<div class="text-sm text-gray-600">{multilang({ en: 'Cities/Locations', sk: 'Mestá/Lokality' }, currentLanguage)}</div>
+					</div>
+					<div>
+						<div class="text-3xl font-bold text-gray-900">{uniqueCountriesUntilCurrent}</div>
+						<div class="text-sm text-gray-600">{multilang({ en: 'Countries', sk: 'Krajiny' }, currentLanguage)}</div>
+					</div>
+					<div>
+						<div class="text-3xl font-bold text-gray-900">∞</div>
+						<div class="text-sm text-gray-600">{multilang({ en: 'Memories', sk: 'Vzpomienky' }, currentLanguage)}</div>
+					</div>
+				</div>
+			</div>
+		</section>
+		
+		<!-- Vertical Timeline -->
+		<section>
+			<h2 class="text-2xl font-semibold text-gray-900 mb-8">{multilang({ en: 'Journey Timeline', sk: 'Časová osa' }, currentLanguage)}</h2>
+			<div class="relative">
+				<!-- Timeline Line -->
+				<div class="absolute left-6 top-0 bottom-0 w-0.5 bg-gray-300"></div>
+
+				<!-- Timeline Items -->
+				<div class="space-y-8">
+					{journeyWithStatus.map((journey) => (
+						<JourneyLocation
+							currentLanguage={currentLanguage}
+							location={journey.data.location}
+							country={journey.data.country}
+							dateFrom={journey.data.date_from}
+							dateTo={journey.data.date_to}
+							description={journey.data.description}
+							status={journey.calculatedStatus}
+						/>
+					))}
+				</div>
+			</div>
+		</section>
+
+		<!-- space for opened newsletter -->
+		<br /><br /><br /><br /><br /><br /><br /><br /><br />
+		<br /><br /><br /><br /><br /><br /><br /><br /><br />
+		<!-- Script to simulate newsletter toggle on page load -->
+		<script>
+			// Wait for the component to be loaded and then toggle the newsletter
+			window.addEventListener('load', function() {
+				setTimeout(function() {
+					// @ts-ignore
+					if (window.toggleNewsletter) {
+						// @ts-ignore
+						window.toggleNewsletter();
+					}
+				}, 1000); // Small delay to ensure component is fully loaded
+			});
+		</script>
+	</div>	
+</MainLayout> 

@@ -1,0 +1,12 @@
+{
+  "location": { "uni": "Dubai" },
+  "country": { "sk": "Spojené arabské emiráty", "en": "United Arab Emirates" },
+  "date_from": "2025-12-02T12:00:00Z",
+  "date_to": "2025-12-05T02:50:00Z",
+  "description": {
+    "en": "Quick Dubai experience before heading to Thailand",
+    "sk": "Rýchly dubajský zážitok pred odchodom do Thajska"
+  },
+  "timeZone": "Asia/Dubai",
+  "status": "planned"
+}

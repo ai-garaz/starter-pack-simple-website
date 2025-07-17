@@ -1,0 +1,12 @@
+{
+  "location": { "uni": "Bratislava" },
+  "country": { "sk": "Slovensko", "en": "Slovakia" },
+  "date_from": "2025-12-01T00:00:00Z",
+  "date_to": "2025-12-01T12:00:00Z",
+  "description": {
+    "en": "Home - Starting point of our 9-month Asia adventure",
+    "sk": "Domov - Začiatok našej 9-mesačnej dobrodružstva v Asii"
+  },
+  "timeZone": "Europe/Bratislava",
+  "status": "planned"
+}

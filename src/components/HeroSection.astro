@@ -1,0 +1,27 @@
+---
+interface Props {
+  hero: any;
+}
+
+const { hero } = Astro.props;
+const { title, subtitle, background_image_desktop, background_image_mobile } = hero.data;
+---
+
+<section class="relative bg-gray-300 rounded-lg overflow-hidden mb-8">
+  <!-- Background Image Placeholder -->
+  <div class="h-64 md:h-80 bg-gray-300 flex items-center justify-center">
+    <div class="text-center text-gray-600">
+      <p class="text-sm mb-2">Hero background image</p>
+      <p class="text-xs">Desktop: {background_image_desktop}</p>
+      <p class="text-xs">Mobile: {background_image_mobile}</p>
+    </div>
+  </div>
+  
+  <!-- Content Overlay -->
+  <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+    <div class="text-center text-white px-4">
+      <h1 class="text-3xl md:text-5xl font-bold mb-4">{title}</h1>
+      <p class="text-lg md:text-xl text-gray-100">{subtitle}</p>
+    </div>
+  </div>
+</section> 

@@ -129,7 +129,7 @@ UPDATE (from technical specifications phase) - Accessibility approach changed to
 - Trip duration: 9 months starting December 1, 2025
 - Destination: Asia (Bratislava → Abu Dhabi → Dubai → Bangkok → Bali → Vietnam → China → possibly India)
 - Blog title: "Seydovci v Azii"
-- Family size: 6 members - Johnny Seyd (45), Simona Seyd (40), Leo Seyd (19), Matyas Seyd (13), Arthur Seyd (7), Simeon Seyd (3)
+- Family size: 6 members - Johnny Seyd (45), Simona Seyd (39), Leo Seyd (19), Matyas Seyd (13), Arthur Seyd (7), Simeon Seyd (3)
 - Publishing workflow: All family members can make Git change requests, only parents approve production
 
 ### Textual Content Strategy (from textual content analysis phase)

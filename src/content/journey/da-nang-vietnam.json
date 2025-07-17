@@ -1,0 +1,12 @@
+{
+  "location": { "uni": "Da Nang" },
+  "country": { "uni": "Vietnam" },
+  "date_from": "2026-01-26T12:00:00Z",
+  "date_to": "2026-03-28T12:00:00Z",
+  "description": {
+    "en": "Two-month exploration of Vietnamese culture and history",
+    "sk": "Dvojmesačné objavovanie vietnamskej kultúry a histórie"
+  },
+  "timeZone": "Asia/Ho_Chi_Minh",
+  "status": "planned"
+}

@@ -1,0 +1,58 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import HeroSection from '../components/HeroSection.astro';
+import TagFilter from '../components/TagFilter.tsx';
+import { getCollection } from 'astro:content';
+
+// Get tips and sort by date (newest first)
+const tips = await getCollection('tips');
+const sortedTips = tips.sort((a, b) => 
+  new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+
+// Create a static hero for tips page
+const tipsHero = {
+  data: {
+    title: "Travel Tips",
+    subtitle: "What we learned so you don't have to learn it the hard way",
+    background_image_desktop: "/images/hero/travel-tips-desktop.jpg", 
+    background_image_mobile: "/images/hero/travel-tips-mobile.jpg"
+  }
+};
+
+// Extract all unique tags from tips for filtering
+const allTipTags = [...new Set(tips.flatMap(tip => tip.data.tags))].sort();
+---
+
+<MainLayout title="Travel Tips - Seyds in Asia" description="Practical travel advice and lessons learned from our Asia journey">
+	<!-- Hero Section -->
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+		<HeroSection hero={tipsHero} />
+	</div>
+
+	<!-- Main Content -->
+	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+		<!-- Tag Filter -->
+		<div class="mb-8">
+			<h2 class="text-lg font-semibold text-gray-900 mb-4">Filter tips by category:</h2>
+			<TagFilter 
+				client:load
+				tags={allTipTags}
+				onTagsChange={(selectedTags: string[]) => {
+					// Note: For now this is non-functional, will need client-side filtering implementation
+					console.log('Selected tip tags:', selectedTags);
+				}}
+			/>
+		</div>
+
+		<!-- Tips Stream -->
+		<div id="tips-container">
+			{sortedTips.map((tip) => (
+				<PostCard post={tip} showExcerpt={true} />
+			))}
+		</div>
+
+		
+	</div>
+</MainLayout> 
