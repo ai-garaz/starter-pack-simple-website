@@ -13,6 +13,7 @@
   - use Markdown headings & bullet lists, do not use tables
 
 - **enhance the output** with the following:
+
   - Evaluate the answer on Accuracy, Completeness, Clarity, and Tone.
   - For each dimension, give a 1-5 score and 1-2 sentences explaining the score.
   - List concrete suggestions, not just general remarks.
@@ -20,3 +21,6 @@
   - Have the Author incorporate every critic's point.
   - Fix the grammar and improve the phrasing (if needed).
   - Update the output document as many times as needed.
+
+- **IMPORTANT**: don't forget toalways follow the workflow [update-tasks.md](/.cursor/workflows/update-tasks.md)
+(except for the phase "0. Disclaimer" - do not create task file for this phase)

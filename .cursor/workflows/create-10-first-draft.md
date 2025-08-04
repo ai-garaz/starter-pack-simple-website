@@ -59,13 +59,17 @@ You are an expert in web development and technical architecture, and your goal i
 
 - create a separate components for all small content elements (e.g. hero section, contact map, copyright, newsletter signup, social media links, testimonials section, etc.) or for repeating content elements (e.g. blog post previews, service/product cards, etc.)
 
+- use those components in the pages and other components (always follow the DRY principle)
+
 - use react code for all the components and React islands (where it is relevant)
 
 - in CSS use `@reference "tailwindcss";` when using the `@apply ...` command.
 
-- mimimize tailwind style (in this phase), do not use colors, just black&white stlyes, almost like wireframes, focus is on the functionality and content of the website
+- mimimize tailwind style (in this phase), do not use colors, just black&white styles, almost like wireframes, focus is on the functionality and content of the website
 
 - do not use emojis in the web site content
+
+- do not run the project with `npm run dev` or `astro dev` command, just suggest the user to run the project with the command: `npm run dev` or ask if he wants to run it by the agent (check the code validity with `npm run lint` command or `npm run build` command)
 
 - create complete dynamic functionality for all the pages and components
 

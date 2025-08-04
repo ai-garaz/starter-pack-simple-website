@@ -36,7 +36,14 @@
     ## ✅ Done
     ```
 
-- add the task to the appropriate section in the file `TASKS.md`
+- Task workflow:
+  - all TODOs are listed in "📋 Todo" section at first
+
+  - if you start working on the specific task, move it in the "🔨 In Progress" section
+
+  - when finishing the task, move ti into the "✅ Done" section
+
+- add this new task (task file) to the appropriate section in the file `TASKS.md`
 
 - if the task is already in the file `TASKS.md`, update the task with the new information
 
@@ -44,4 +51,8 @@
 
   - write summary of the task to the task detail file
 
-  - move the task in the file `TASKS.md` to the section `✅ Done` and add the date and time of completion (ask for current date and time with a command)
+  - move the task in the file `TASKS.md` to the section `✅ Done` and add the date and time of completion
+
+  - **IMPORTANT:** always ask for current date and time with a shell command
+
+  - order the tasks in the `✅ Done` section by date of completion (by datetime asc), so add new tasks at the end of the section
