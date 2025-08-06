@@ -1,4 +1,4 @@
-# Starter Pack - Simple website
+# Seyds in Asia - travel blog
 
 ## Overview
 
